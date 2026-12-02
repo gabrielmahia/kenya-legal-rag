@@ -134,7 +134,7 @@ class KenyaLegalRAG:
                 confidence="N/A"
             )
 
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key={self.api_key}"
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent"
         body = {
             "contents": [{"role": "user", "parts": [{"text": prompt}]}],
             "systemInstruction": {"parts": [{"text": system}]},
@@ -143,7 +143,7 @@ class KenyaLegalRAG:
         try:
             req = urllib.request.Request(
                 url, data=json.dumps(body).encode(),
-                headers={"Content-Type": "application/json"}, method="POST")
+                headers={"Content-Type": "application/json", "x-goog-api-key": self.api_key}, method="POST")
             with urllib.request.urlopen(req, timeout=30) as r:
                 d = json.loads(r.read())
                 answer = d["candidates"][0]["content"]["parts"][0]["text"]
