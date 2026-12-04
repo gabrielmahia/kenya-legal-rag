@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "kenya-legal-rag"
+abstract: "Retrieval-augmented question answering over Kenyan legal texts. Not legal advice."
+version: "0.1.0"
+authors:
+  - family-names: "Mahia"
+    given-names: "Gabriel"
+repository-code: "https://github.com/gabrielmahia/kenya-legal-rag"
+license: "MIT"
+date-released: "2026-06-03"
